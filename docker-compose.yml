@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: studentsdb
+    environment:
+      POSTGRES_DB: studentsdb
+      POSTGRES_USER: Gabo123
+      POSTGRES_PASSWORD: Gabo123
+    ports:
+      - "5732:5432"
+    volumes:
+      - students_data:/var/lib/postgresql/data
+
+volumes:
+  students_data:

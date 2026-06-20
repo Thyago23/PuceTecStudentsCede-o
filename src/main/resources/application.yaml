@@ -1,0 +1,14 @@
+server:
+  port: 8787
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5732/studentsdb
+    driver-class-name: org.postgresql.Driver
+    username: Gabo123
+    password: Gabo123
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
