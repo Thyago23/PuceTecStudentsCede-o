@@ -5,7 +5,8 @@ import jakarta.persistence.*
 @Entity
 @Table(name = "professors")
 class Professor(
-    @Id @GeneratedValue(strategy = GenerationType.IDENTITY) val id: Long = 0L,
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    val id: Long = 0L,
     var name: String = "",
     var email: String = ""
 )

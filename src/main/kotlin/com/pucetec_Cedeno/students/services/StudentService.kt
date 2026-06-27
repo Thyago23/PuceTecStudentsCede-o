@@ -8,12 +8,19 @@ import org.springframework.stereotype.Service
 
 @Service
 class StudentService(private val repo: StudentRepository) {
+
     fun create(req: StudentRequest): StudentResponse {
         if (req.name.isBlank()) throw BadRequestException("El nombre no puede estar en blanco.")
         return repo.save(req.toEntity()).toResponse()
     }
+
+    // Método recuperado para solucionar el error del Controller
     fun findAll(): List<StudentResponse> = repo.findAll().map { it.toResponse() }
-    fun findById(id: Long): StudentResponse = repo.findById(id).orElseThrow { StudentNotFoundException("Estudiante $id no existe.") }.toResponse()
+
+    fun findById(id: Long): StudentResponse = repo.findById(id).orElseThrow {
+        StudentNotFoundException("Estudiante $id no existe.")
+    }.toResponse()
+
     fun update(id: Long, req: StudentRequest): StudentResponse {
         if (req.name.isBlank()) throw BadRequestException("El nombre no puede estar en blanco.")
         val entity = repo.findById(id).orElseThrow { StudentNotFoundException("Estudiante $id no existe.") }
@@ -21,6 +28,7 @@ class StudentService(private val repo: StudentRepository) {
         entity.email = req.email
         return repo.save(entity).toResponse()
     }
+
     fun delete(id: Long) {
         if (!repo.existsById(id)) throw StudentNotFoundException("Estudiante $id no existe.")
         repo.deleteById(id)
